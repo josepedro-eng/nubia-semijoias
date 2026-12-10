@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meu Estoque | Núbia Semi-joias</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+    <!-- ===== TELA DE LOGIN ===== -->
+    <section id="tela-login" class="tela-login">
+        <form id="form-login" class="caixa-login">
+            <img src="assets/img/logo.jpg" alt="Logo da loja" class="logo">
+            <h1>Área da loja</h1>
+
+            <label class="campo">E-mail
+                <input type="email" id="login-email" required autocomplete="username">
+            </label>
+            <label class="campo">Senha
+                <input type="password" id="login-senha" required autocomplete="current-password">
+            </label>
+
+            <button type="submit" class="botao">Entrar</button>
+            <p id="login-erro" class="mensagem-erro"></p>
+        </form>
+    </section>
+
+    <!-- ===== PAINEL ===== -->
+    <div id="painel" hidden>
+        <header class="topo-admin">
+            <img src="assets/img/logo.jpg" alt="" class="logo-pequena">
+            <h1>Meu estoque</h1>
+            <div class="topo-acoes">
+                <a href="index.html" target="_blank" class="botao-secundario">Ver catálogo</a>
+                <button type="button" id="botao-sair" class="botao-secundario">Sair</button>
+            </div>
+        </header>
+
+        <main class="container">
+            <section class="resumo">
+                <div class="resumo-item"><span id="resumo-modelos">0</span><small>modelos</small></div>
+                <div class="resumo-item"><span id="resumo-pecas">0</span><small>peças em estoque</small></div>
+                <div class="resumo-item"><span id="resumo-valor">R$ 0,00</span><small>valor do estoque</small></div>
+                <div class="resumo-item"><span id="resumo-esgotadas">0</span><small>esgotadas</small></div>
+            </section>
+
+            <button type="button" id="botao-nova" class="botao botao-grande">+ Nova peça</button>
+
+            <div class="filtros">
+                <input type="search" id="busca" placeholder="Buscar peça...">
+                <select id="filtro-categoria">
+                    <option value="todas">Todas as categorias</option>
+                </select>
+            </div>
+
+            <p id="mensagem" class="vazio" hidden></p>
+            <div id="lista-pecas" class="grade"></div>
+
+            <details class="gerenciar-categorias">
+                <summary>Gerenciar categorias</summary>
+                <form id="form-categoria" class="linha-categoria">
+                    <input type="text" id="nova-categoria" placeholder="Nova categoria" required>
+                    <button type="submit" class="botao">Adicionar</button>
+                </form>
+                <ul id="lista-categorias" class="lista-categorias"></ul>
+            </details>
+        </main>
+    </div>
+
+    <!-- ===== FORMULÁRIO DA PEÇA ===== -->
+    <dialog id="modal-peca" class="modal">
+        <form id="form-peca">
+            <h2 id="titulo-modal">Nova peça</h2>
+
+            <label class="campo-foto">
+                <img id="preview-foto" alt="Foto da peça" hidden>
+                <span id="texto-foto">Toque para tirar ou escolher uma foto</span>
+                <input type="file" id="campo-foto" accept="image/*" class="input-escondido">
+            </label>
+
+            <label class="campo">Nome
+                <input type="text" id="campo-nome" required placeholder="Ex.: Brinco argola dourada">
+            </label>
+
+            <label class="campo">Categoria
+                <select id="campo-categoria">
+                    <option value="">Sem categoria</option>
+                </select>
+            </label>
+
+            <div class="linha">
+                <label class="campo">Preço (R$)
+                    <input type="number" id="campo-preco" step="0.01" min="0" inputmode="decimal" required>
+                </label>
+                <label class="campo">Quantidade
+                    <input type="number" id="campo-quantidade" step="1" min="0" inputmode="numeric" required>
+                </label>
+            </div>
+
+            <label class="campo">Descrição (opcional)
+                <textarea id="campo-descricao" rows="2"></textarea>
+            </label>
+
+            <div class="modal-acoes">
+                <button type="button" id="botao-cancelar" class="botao-secundario">Cancelar</button>
+                <button type="submit" id="botao-salvar" class="botao">Salvar</button>
+            </div>
+        </form>
+    </dialog>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="assets/js/supabase.js"></script>
+    <script src="assets/js/admin.js"></script>
+</body>
+</html>

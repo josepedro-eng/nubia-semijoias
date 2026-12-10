@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Núbia Semi-Joias | Catálogo</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+    <!-- ===== MENU ===== -->
+    <header class="menu">
+        <a href="#inicio" class="menu-marca">
+            <img src="assets/img/logo.jpg" alt="" class="menu-logo">
+            <span>Núbia Semi-Joias</span>
+        </a>
+
+        <button type="button" class="menu-toggle" aria-label="Abrir menu" aria-expanded="false">☰</button>
+
+        <nav id="menu-links">
+            <ul>
+                <li><a href="#inicio">Início</a></li>
+                <li><a href="#catalogo" data-categoria="todas">Todas as peças</a></li>
+                <!-- As categorias entram aqui pelo JavaScript -->
+                <li id="menu-sobre"><a href="#sobre">Sobre</a></li>
+                <li><a href="#como-comprar">Como comprar</a></li>
+                <li><a href="#contato">Contato</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- ===== INÍCIO ===== -->
+    <section id="inicio" class="topo">
+        <img src="assets/img/logo.jpg" alt="Logo da Núbia Semi-Joias" class="logo">
+        <h1 class="nome-loja">Núbia Semi-Joias</h1>
+        <p class="subtitulo">Semijoias com qualidade e garantia</p>
+        <a href="#catalogo" class="botao botao-ouro">Ver catálogo</a>
+    </section>
+
+    <!-- ===== CATEGORIAS ===== -->
+    <section id="categorias" class="secao" hidden>
+        <div class="container">
+            <h2 class="titulo-secao">Categorias</h2>
+            <div class="grade-categorias" id="grade-categorias"></div>
+        </div>
+    </section>
+
+    <!-- ===== CATÁLOGO ===== -->
+    <main id="catalogo" class="container secao">
+        <h2 class="titulo-secao" id="titulo-catalogo">Todas as peças</h2>
+
+        <div class="filtros">
+            <input type="search" id="busca" placeholder="Buscar peça...">
+            <div class="chips" id="chips-categorias"></div>
+        </div>
+
+        <p id="mensagem" class="vazio">Carregando peças...</p>
+        <div class="grade" id="grade-pecas"></div>
+    </main>
+
+    <!-- ===== SOBRE ===== -->
+    <section id="sobre" class="secao secao-clara">
+        <div class="container">
+            <h2 class="titulo-secao">Sobre a loja</h2>
+            <p class="texto-sobre">
+                A Núbia Semi-Joias nasceu do carinho por peças delicadas e de qualidade.
+                Cada brinco, colar, pulseira e anel é escolhido com cuidado para
+                acompanhar você no dia a dia e nos momentos especiais.
+            </p>
+        </div>
+    </section>
+
+    <!-- ===== COMO COMPRAR ===== -->
+    <section id="como-comprar" class="secao">
+        <div class="container">
+            <h2 class="titulo-secao">Como comprar</h2>
+
+            <div class="passos">
+                <div class="passo">
+                    <span class="passo-numero">1</span>
+                    <h3>Escolha</h3>
+                    <p>Navegue pelo catálogo e encontre a peça que combina com você.</p>
+                </div>
+                <div class="passo">
+                    <span class="passo-numero">2</span>
+                    <h3>Chame no WhatsApp</h3>
+                    <p>Toque em "Tenho interesse" e a mensagem já vai pronta com o nome da peça.</p>
+                </div>
+                <div class="passo">
+                    <span class="passo-numero">3</span>
+                    <h3>Combine a entrega</h3>
+                    <p>Acertamos juntas a forma de pagamento e a entrega ou retirada.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== CONTATO ===== -->
+    <section id="contato" class="secao secao-escura">
+        <div class="container contato">
+            <h2 class="titulo-secao">Contato</h2>
+            <p>Ficou com alguma dúvida ou quer encomendar uma peça? É só chamar!</p>
+            <a id="whatsapp-contato" class="botao botao-ouro" target="_blank" rel="noopener">Falar no WhatsApp</a>
+        </div>
+    </section>
+
+    <footer class="rodape">
+        <p>&copy; <span id="ano">2026</span> Núbia Semi-Joias. Peças sujeitas à disponibilidade.</p>
+    </footer>
+
+    <a id="whatsapp-geral" class="whatsapp-flutuante" target="_blank" rel="noopener">WhatsApp</a>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="assets/js/supabase.js"></script>
+    <script src="assets/js/catalogo.js"></script>
+</body>
+</html>
